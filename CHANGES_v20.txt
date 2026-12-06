@@ -1,0 +1,20 @@
+Prototype 1 (mango-pwa) v20 — what changed since v19 (the live version on 1 Dec 2026)
+=====================================================================================
+
+New: role picker (DEMO ONLY, no password)
+- roles.js (new): at the start the app asks "Who is using the app?":
+    Farmer / grower : Overview, Ripeness, Disease. No batch card / CSV. Uses the model the admin chose.
+    Sorter / seller : + current batch, New batch, Download report (CSV).
+    Admin           : everything: + model choice for this phone (Ripeness and Disease) and the Insights tab.
+  A role button at the top shows the role; tap it to switch.
+  Saved on this device (localStorage "mango.role").
+  It is NOT security: anyone can pick Admin. Real accounts need an online login service.
+- app.js: each saved scan stores the role; the CSV has a new last column "role".
+- index.html: loads roles.js after app.js.
+- style.css: role picker styles + what each role hides.
+- sw.js: cache "mango-pwa-v20" (+ roles.js).
+
+The server (Colab cell 7) is NOT changed.
+Tested: desktop browser only, without the model server. NOT tested on a phone or with the real server.
+
+- index.html (Overview tips): removed "Made for the long yellow mango." (team decision, 5 Dec 2026). The ripe-class text "Mostly or fully yellow" is unchanged.

@@ -1,10 +1,11 @@
 // Network-first service worker: always tries the latest files, falls back to the cache when offline.
-const CACHE = "mango-pwa-v19";
+const CACHE = "mango-pwa-v20";
 const ASSETS = [
   "./",
   "index.html",
   "style.css",
   "app.js",
+  "roles.js",
   "manifest.webmanifest",
   "icons/icon.svg",
   "icons/icon-192.png",

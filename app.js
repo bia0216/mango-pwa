@@ -960,12 +960,14 @@
     return b;
   }
 
+  // the role picked in roles.js (demo only), saved with each scan; "" if roles.js is missing
+  const roleNow = () => (window.MangoRoles && window.MangoRoles.name()) || "";
   function addScan(r) {
     const known = r.label in CLASS_INFO;
     const c = known ? (r.confidences.find((x) => x.label === r.label) || {}).confidence : null;
     const s = loadScans();
     const t = Date.now();
-    s.push({ t, label: known ? r.label : "not a mango", conf: c ?? null, model: currentModel(), batch: currentBatch().id });
+    s.push({ t, label: known ? r.label : "not a mango", conf: c ?? null, model: currentModel(), batch: currentBatch().id, role: roleNow() });
     saveScans(s);
     return t;
   }
@@ -975,7 +977,7 @@
     for (const it of res.items) {
       const known = it.label in CLASS_INFO;
       s.push({ t, label: known ? it.label : "not a mango", conf: known ? it.conf : null, model: res.model || currentModel(),
-               batch: currentBatch().id, n: it.n, of });
+               batch: currentBatch().id, n: it.n, of, role: roleNow() });
     }
     saveScans(s);
     return t;
@@ -983,7 +985,7 @@
   function addDiseaseScan(g, t = Date.now(), of = 1) {   // a separate disease scan (mango or leaf), one row per mango
     const s = loadScans();
     s.push({ t, type: "disease", label: g.disease, name: g.name, part: g.part || "mango",
-             conf: g.conf, verdict: g.verdict, batch: currentBatch().id, n: g.n, of, model: g.model || "" });
+             conf: g.conf, verdict: g.verdict, batch: currentBatch().id, n: g.n, of, model: g.model || "", role: roleNow() });
     saveScans(s);
   }
   const mangoOf = (x) => (x.of > 1 ? "mango " + x.n + " of " + x.of : "");
@@ -1027,11 +1029,11 @@
     const b = currentBatch();
     const mine = loadScans().filter((x) => x.batch === b.id);
     if (!mine.length) return;
-    const head = ["batch", "time", "scan", "mango", "result", "confidence", "verdict", "model", "user_check", "correct_label"];
+    const head = ["batch", "time", "scan", "mango", "result", "confidence", "verdict", "model", "user_check", "correct_label", "role"];
     const rows = mine.map((x) => [b.id, new Date(x.t).toLocaleString(),
       isDisease(x) ? "disease (" + (x.part || "mango") + ")" : "ripeness", mangoOf(x), scanName(x),
       x.conf != null ? x.conf.toFixed(3) : "", isDisease(x) ? x.verdict || "" : "", x.model || "",
-      x.fb || "", x.fb === "wrong" ? x.truth || "" : ""]);
+      x.fb || "", x.fb === "wrong" ? x.truth || "" : "", x.role || ""]);
     const csv = [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
     const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");

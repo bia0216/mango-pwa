@@ -376,3 +376,15 @@ a { color: var(--accent-text); }
 .fb-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* idea 3: share */
 .result-actions .btn { flex: 1 1 140px; }
+/* role picker (roles.js, demo only): roles change what is shown */
+.role-btn { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.role-list { display: grid; gap: 8px; }
+.role-opt { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--fill-2); color: var(--text); font: inherit; }
+.role-opt small { color: var(--muted); font-size: 13px; }
+.role-opt:hover, .role-opt.on { border-color: var(--accent); }
+.role-opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+body:not([data-role="admin"]) [data-tab="insights"],
+body:not([data-role="admin"]) #modelRow,
+body:not([data-role="admin"]) #dModelRow { display: none !important; }
+body[data-role="farmer"] .card.batch { display: none !important; }
