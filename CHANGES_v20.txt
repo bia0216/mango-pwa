@@ -18,3 +18,15 @@ The server (Colab cell 7) is NOT changed.
 Tested: desktop browser only, without the model server. NOT tested on a phone or with the real server.
 
 - index.html (Overview tips): removed "Made for the long yellow mango." (team decision, 5 Dec 2026). The ripe-class text "Mostly or fully yellow" is unchanged.
+
+Roles redesign (team feedback, 6 Dec 2026):
+- roles.js: the role choice is now a full welcome page (not a pop-up): three cards (Farmer / grower, Sorter / seller,
+  Admin) with what each role gets. The role button at the top (with a coloured dot) opens the same page; "Back to the app".
+- Each role has its own Overview: title ("Check your mangoes" / "Sort and report" / "Admin overview") and colour
+  (green / blue / orange).
+  Farmer: no batch card, no step 4, summary always "All scans"; a "Tips for good results" card fills the batch card's place.
+  Sorter / seller: the batch card comes first, with a blue top line.
+  Admin: new "Admin panel" card: models in use (ripeness, disease), scans saved per role, buttons to change models and open Insights.
+- style.css: new role styles (old pop-up styles removed).
+- index.html and app.js: not changed by this.
+Tested: desktop and phone size in a browser, light and dark, all three roles, WITHOUT a model server / models.

@@ -376,15 +376,78 @@ a { color: var(--accent-text); }
 .fb-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* idea 3: share */
 .result-actions .btn { flex: 1 1 140px; }
-/* role picker (roles.js, demo only): roles change what is shown */
-.role-btn { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.role-list { display: grid; gap: 8px; }
-.role-opt { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 12px; cursor: pointer;
-  border: 1px solid var(--line-strong); background: var(--fill-2); color: var(--text); font: inherit; }
-.role-opt small { color: var(--muted); font-size: 13px; }
-.role-opt:hover, .role-opt.on { border-color: var(--accent); }
-.role-opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* roles (roles.js, demo only): roles change what is shown */
+:root { --role-farmer: #5BC27A; --role-seller: #5BA7F7; --role-admin: var(--accent); }
+body[data-role="farmer"] { --role: var(--role-farmer); }
+body[data-role="seller"] { --role: var(--role-seller); }
+body[data-role="admin"] { --role: var(--role-admin); }
+.role-btn { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.role-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--role, var(--muted)); flex-shrink: 0; }
+body[data-role] .role-btn { border-color: var(--role, var(--line)); }
+
+/* the welcome page (full page, not a pop-up) */
+body.role-picking .app { display: none; }
+.role-screen { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
+.role-screen[hidden] { display: none; }
+.role-wrap { width: 100%; max-width: 1000px; display: flex; flex-direction: column; gap: 14px; }
+.role-back { align-self: flex-start; }
+.role-back[hidden] { display: none; }
+.role-brand { display: flex; align-items: center; gap: 12px; }
+.role-wrap h1 { margin: 0; font-size: 36px; line-height: 1.1; }
+.role-lead { max-width: 620px; }
+.role-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+.role-card { --c: var(--role-farmer); display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 22px; cursor: pointer;
+  color: var(--text); background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: var(--radius);
+  font: inherit; transition: transform .15s, border-color .15s; }
+.role-card[data-role="seller"] { --c: var(--role-seller); }
+.role-card[data-role="admin"] { --c: var(--role-admin); }
+.role-card:hover { transform: translateY(-2px); border-color: var(--c); }
+.role-card:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+.role-card.on { border-color: var(--c); box-shadow: 0 0 0 1px var(--c) inset; }
+.role-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, transparent); }
+.role-card strong { font-family: "Space Grotesk", Inter, sans-serif; font-size: 20px; }
+.role-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.role-go { margin-top: auto; padding-top: 6px; font-weight: 600; color: var(--c); }
+.role-note { margin-top: 4px; }
+
+/* Overview: a coloured line and title per role */
+body[data-role] [data-view="overview"] .view-head .eyebrow { color: var(--role, var(--muted)); }
+
+/* farmer: no batches -> photo tips take the batch card's place */
+.role-tips { display: none; }
+.role-tips ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+body[data-role="farmer"] .role-tips { display: flex; border-top: 4px solid var(--role-farmer); }
+body[data-role="farmer"] .card.batch,
+body[data-role="farmer"] .flow li:nth-child(4),
+body[data-role="farmer"] .seg:has(#scopeBatch) { display: none !important; }
+body[data-role="farmer"] .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-role="farmer"] .flow li:nth-child(3) button::after { content: none; }
+
+/* sorter / seller: the batch card comes first and stands out */
+[data-view="overview"] .grid3 > .hero { order: -2; }
+body[data-role="seller"] .card.batch,
+body[data-role="admin"] .card.batch { order: -1; }
+body[data-role="seller"] .card.batch { border-top: 4px solid var(--role-seller); }
+
+/* admin: admin panel on the Overview; only admins see model choice and Insights */
+.admin-panel { display: none; margin-bottom: 20px; border-top: 4px solid var(--role-admin); }
+body[data-role="admin"] .admin-panel { display: flex; }
+.admin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.admin-grid > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.admin-line { margin: 0; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.admin-line span, .admin-roles span { color: var(--muted); }
+.admin-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.admin-roles li { display: flex; justify-content: space-between; gap: 12px; }
 body:not([data-role="admin"]) [data-tab="insights"],
 body:not([data-role="admin"]) #modelRow,
 body:not([data-role="admin"]) #dModelRow { display: none !important; }
-body[data-role="farmer"] .card.batch { display: none !important; }
+
+@media (max-width: 760px) {
+  .role-cards, .admin-grid { grid-template-columns: minmax(0, 1fr); }
+  .role-wrap h1 { font-size: 28px; }
+  .role-card { padding: 18px; }
+  body[data-role="farmer"] .flow { grid-template-columns: minmax(0, 1fr); }
+  body[data-role="farmer"] .flow li button::after { content: none; }
+}
