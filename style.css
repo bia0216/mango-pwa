@@ -451,3 +451,11 @@ body:not([data-role="admin"]) #dModelRow { display: none !important; }
   body[data-role="farmer"] .flow { grid-template-columns: minmax(0, 1fr); }
   body[data-role="farmer"] .flow li button::after { content: none; }
 }
+
+/* farmer: what to do when a disease is found (roles.js) */
+.farmer-advice { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; border-left: 4px solid var(--role-farmer);
+  background: color-mix(in srgb, var(--role-farmer) 10%, transparent); }
+.farmer-advice[hidden] { display: none; }
+.farmer-advice .eyebrow { color: var(--role-farmer); margin: 0 0 6px; }
+.farmer-advice ul { margin: 0 0 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+.farmer-advice p:last-child { margin: 0; }

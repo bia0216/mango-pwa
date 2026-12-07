@@ -167,6 +167,7 @@
     prevRole = role;
     if (role !== "admin" && location.hash === "#insights") location.hash = "#overview";   // tab hidden for this role
     refreshAdmin();
+    refreshAdvice();
   }
   function setRole(r) {
     role = ROLES[r] ? r : "";
@@ -181,6 +182,55 @@
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".nav, .tab")) setTimeout(refreshAdmin, 0); });
   window.addEventListener("storage", refreshAdmin);
   setInterval(refreshAdmin, 4000);                    // new scans are saved by app.js; cheap to recount
+
+  // ---------- farmer: what to do when the disease scan says "Disease found" ----------
+  // General advice only (not a diagnosis); shown at the top of the Disease tab's "Good to know" card.
+  const ADVICE = [
+    { match: /anthracnose/i, name: "Anthracnose", tips: [
+      "Keep this mango away from healthy ones.",
+      "Remove fallen and infected fruit, leaves and twigs, then burn or bury them.",
+      "Prune the tree so air and sun can get in. The fungus spreads in wet weather.",
+      "A fungicide spray during flowering and fruit growth can help. Ask your agriculturist which one and how much.",
+      "After harvest, a hot-water dip can protect the fruit. Ask for the right temperature and time."] },
+    { match: /stem.?end/i, name: "Stem-end rot", tips: [
+      "Keep this mango away from healthy ones.",
+      "Harvest with a short piece of stalk on the fruit, and do not drop or bruise it.",
+      "Remove dead twigs and branches from the tree.",
+      "After harvest, a hot-water dip and quick cooling help. Ask your agriculturist for the right method."] },
+    { match: /canker/i, name: "Bacterial canker (leaf)", tips: [
+      "Cut off infected leaves and twigs, and burn them.",
+      "Clean your pruning tools after each tree, so the disease does not spread.",
+      "Avoid wounding the tree. Windbreaks help where the wind is strong.",
+      "Copper-based sprays are often used. Ask your agriculturist which one and when."] },
+    { match: /leaf/i, name: "Leaf disease", tips: [
+      "Remove the badly affected leaves.",
+      "Show a sample leaf to your agriculturist to find out which disease it is."] },
+    { match: /./, name: "This disease", tips: [
+      "Keep this mango away from healthy ones.",
+      "Show it to your agriculturist before you treat the tree."] },
+  ];
+  const notes = document.querySelector('[data-view="disease"] .card.notes');
+  const advice = document.createElement("div");
+  advice.className = "farmer-advice";
+  advice.hidden = true;
+  advice.setAttribute("aria-live", "polite");
+  if (notes) notes.insertBefore(advice, notes.querySelector("ul"));
+  function refreshAdvice() {
+    const verdict = ($("gTitle") && $("gTitle").textContent) || "";
+    const card = $("dVerdictCard");
+    const label = ($("dLabel") && $("dLabel").textContent) || "";
+    const show = role === "farmer" && verdict === "Disease found" && card && !card.hidden;
+    advice.hidden = !show;
+    if (!show) return;
+    const a = ADVICE.find((x) => x.match.test(label));
+    advice.innerHTML = `<p class="eyebrow">What you can do: ${esc(a.name)}</p>` +
+      `<ul>${a.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
+      '<p class="muted small-text">General advice, not a diagnosis. Ask your local agriculturist (municipal agriculture office) before using any chemical.</p>';
+  }
+  ["gTitle", "dLabel", "dVerdictCard"].forEach((id) => {
+    const el = $(id);
+    if (el) new MutationObserver(refreshAdvice).observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
+  });
 
   window.MangoRoles = { get: () => role, name: () => (role ? ROLES[role].name : "") };
   apply();
