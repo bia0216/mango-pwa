@@ -1,6 +1,6 @@
 {
-  "name": "Mango Grader",
-  "short_name": "Mango",
+  "name": "MangoVision",
+  "short_name": "MangoVision",
   "description": "Take or upload a photo of one mango and get its ripeness: unripe, ripe or overripe.",
   "start_url": "./",
   "scope": "./",

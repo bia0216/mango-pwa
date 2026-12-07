@@ -38,3 +38,6 @@ Tested: desktop and phone size in a browser, light and dark, all three roles, WI
   other leaf disease). General advice, not a diagnosis; it tells the farmer to ask the local agriculturist.
 - Removed the "Disease / Disease check: mango or leaf" heading so the page scrolls less.
 - Files: roles.js, style.css, index.html, sw.js (cache name bumped).
+- Renamed "Mango Grader" to "MangoVision" (title, header, role page, home-screen name, share image).
+- The role page now shows every time the app opens (the last role stays highlighted; "Back to the app" skips it).
+- Files: roles.js, index.html, manifest.webmanifest, app.js, icons/icon.svg, sw.js (cache bumped again).

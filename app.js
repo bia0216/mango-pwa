@@ -1224,7 +1224,7 @@
     g.fillStyle = "#FFF8E7"; g.fillRect(0, 0, W, H);
     g.fillStyle = "#F5A623"; g.fillRect(0, 0, W, 120);
     g.fillStyle = "#2A1A00"; g.font = "700 48px 'Space Grotesk', sans-serif";
-    g.fillText("Mango Grader", 56, 78);
+    g.fillText("MangoVision", 56, 78);
     g.font = "500 28px Inter, sans-serif";
     g.textAlign = "right";
     g.fillText(kind === "disease" ? "Disease scan" : "Ripeness scan", W - 56, 76);
@@ -1282,7 +1282,7 @@
     const file = new File([blob], `mango-${kind}-${stamp}.png`, { type: "image/png" });
     try {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: "Mango Grader result" });
+        await navigator.share({ files: [file], title: "MangoVision result" });
         return;
       }
     } catch (e) { if (e && e.name === "AbortError") return; }   // the user closed the share sheet

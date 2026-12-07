@@ -57,7 +57,7 @@
   page.innerHTML =
     '<div class="role-wrap">' +
     '<button type="button" class="btn ghost small role-back">← Back to the app</button>' +
-    '<div class="role-brand"><img src="icons/icon.svg" alt="" width="56" height="56"><p class="eyebrow">Mango Grader</p></div>' +
+    '<div class="role-brand"><img src="icons/icon.svg" alt="" width="56" height="56"><p class="eyebrow">MangoVision</p></div>' +
     '<h1 id="roleTitle">Who is using the app?</h1>' +
     '<p class="muted role-lead">Pick your role. The app then shows only what you need. You can switch later with the role button at the top.</p>' +
     '<div class="role-cards">' +
@@ -234,5 +234,5 @@
 
   window.MangoRoles = { get: () => role, name: () => (role ? ROLES[role].name : "") };
   apply();
-  if (!role) openPage();
+  openPage();                                         // always start on the role page (last role stays highlighted)
 })();
